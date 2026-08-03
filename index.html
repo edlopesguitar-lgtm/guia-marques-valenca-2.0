@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia Marques de Valença</title>
+  <!-- FONTE CURSIVA DA REALEZA -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #E3F2FD; /* AZUL BEBÊ */
+      color: #333;
+    }
+  .header {
+      background: linear-gradient(135deg, #FF6B35, #F7931E);
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+  .header h1 {
+      font-family: 'Playfair Display', serif; /* FONTE DA REALEZA */
+      font-size: 26px;
+      margin-bottom: 4px;
+      letter-spacing: 0.5px;
+    }
+  .header h1.coroa {
+      font-size: 24px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+  .header p { font-size: 14px; opacity: 0.9; }
+
+  .banner {
+      background: #FF6B35;
+      color: white;
+      padding: 12px;
+      text-align: center;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  .banner:hover { background: #E85A2A; }
+
+  .tabs {
+      display: flex;
+      background: white;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      overflow-x: auto;
+    }
+  .tab {
+      flex: 1;
+      min-width: 90px;
+      padding: 14px 8px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+  .tab.active {
+      color: #FF6B35;
+      border-bottom: 3px solid #FF6B35;
+      background: #FFF8F5;
+    }
+
+  .content { padding: 16px; display: none; }
+  .content.active { display: block; }
+
+  .search {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 25px;
+      font-size: 16px;
+      margin-bottom: 16px;
+      background: white;
+    }
+
+  .card {
+      background: white;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+  .card h3 {
+      color: #FF6B35;
+      margin-bottom: 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+    }
+  .card p { font-size: 14px; color: #666; margin-bottom: 8px; }
+  .badge {
+      display: inline-block;
+      background: #FFD700;
+      color: #333;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+  .tags-produtos {
+      font-size: 12px;
+      color: #1976D2;
+      margin: 8px 0 12px 0;
+      line-height: 1.4;
+    }
+  .tags-produtos strong { color: #333; }
+  .btn-group { display: flex; gap: 8px; }
+  .btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  .btn-call { background: #E3F2FD; color: #1976D2; }
+  .btn-zap { background: #25D366; color: white; }
+  .btn-route { background: #f0f0f0; color: #333; }
+
+  .footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: #666;
+    }
+
+  .tabela {
+      width: 100%;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+  .tabela th,.tabela td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+  .tabela th { background: #FF6B35; color: white; }
+
+  .plantao-destaque {
+      background: #D32F2F;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+  .plantao-destaque h2 { font-size: 20px; margin-bottom: 8px; }
+
+  .clima-widget {
+      background: linear-gradient(135deg, #4FC3F7, #29B6F6);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+  .clima-widget h2 { font-size: 32px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1><span class="coroa">👑</span>Guia Marques de Valença</h1>
+    <p>Tudo de Valença na palma da sua mão</p>
+  </div>
+
+  <div class="banner" onclick="window.open('https://wa.me/5524981400928?text=Quero%20anunciar%20no%20Guia%20por%20R$1/dia', '_blank')">
+    🚀 ANUNCIE AQUI POR R$1/DIA - Clique e fale comigo no WhatsApp
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="openTab('comercios')">📍 Comércios</div>
+    <div class="tab" onclick="openTab('plantao')">💊 Plantão</div>
+    <div class="tab" onclick="openTab('onibus')">🚌 Ônibus</div>
+    <div class="tab" onclick="openTab('eventos')">📅 Eventos</div>
+    <div class="tab" onclick="openTab('clima')">🌦️ Clima</div>
+  </div>
+
+  <!-- ABA 1: COMÉRCIOS -->
+  <div id="comercios" class="content active">
+    <input type="text" class="search" placeholder="Buscar comércio ou produto: macarrão, pneu, remédio..." onkeyup="buscar(this.value)">
+    <div id="lista-comercios"></div>
+  </div>
+
+  <!-- ABA 2: PLANTÃO -->
+  <div id="plantao" class="content">
+    <div class="plantao-destaque">
+      <p>FARMÁCIA DE PLANTÃO HOJE</p>
+      <h2 id="farmacia-plantao">Farmácia do Trabalhador</h2>
+      <p id="endereco-plantao">Rua Dr. Figueiredo, 123 - Centro</p>
+      <p id="telefone-plantao">📞 (24) 2453-0000</p>
+    </div>
+    <div class="card">
+      <h3>Como funciona o plantão?</h3>
+      <p>As farmácias de Valença se revezam para atender 24h. A escala é definida pela Prefeitura.</p>
+      <p><b>Troque a farmácia aqui 1x por mês.</b> Edite o nome no código.</p>
+    </div>
+  </div>
+
+  <!-- ABA 3: ÔNIBUS -->
+  <div id="onibus" class="content">
+    <div class="card">
+      <h3>🚌 Marques x Centro</h3>
+      <table class="tabela">
+        <tr><th>Saída Marques</th><th>Saída Centro</th></tr>
+        <tr><td>06:00</td><td>06:40</td></tr>
+        <tr><td>07:00</td><td>07:40</td></tr>
+        <tr><td>08:00</td><td>08:40</td></tr>
+        <tr><td colspan="2">Edite os horários no código</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>🚌 Valença x Rio de Janeiro</h3>
+      <table class="tabela">
+        <tr><th>Empresa</th><th>Horário</th></tr>
+        <tr><td>Viação Valença</td><td>07:30 / 14:00</td></tr>
+        <tr><td colspan="2">Edite os horários no código</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ABA 4: EVENTOS -->
+  <div id="eventos" class="content">
+    <div class="card">
+      <h3>📅 Agosto 2026</h3>
+      <p><b>15/08 - Sexta</b><br>Festa de N. Sra. da Glória - Praça da Matriz</p>
+    </div>
+    <div class="card">
+      <h3>📅 Setembro 2026</h3>
+      <p><b>07/09 - Domingo</b><br>Desfile Cívico - Av. Nilo Peçanha</p>
+    </div>
+    <div class="card">
+      <p><b>Adicione mais eventos:</b> É só copiar um card e editar o texto no código.</p>
+    </div>
+  </div>
+
+  <!-- ABA 5: CLIMA -->
+  <div id="clima" class="content">
+    <div class="clima-widget">
+      <p>VALENÇA - RJ</p>
+      <h2 id="temp">28°C</h2>
+      <p id="desc-clima">Sol com algumas nuvens</p>
+    </div>
+    <div class="card">
+      <h3>Previsão dos próximos dias</h3>
+      <p><b>Amanhã:</b> 29°C - Sol</p>
+      <p><b>Quarta:</b> 26°C - Pancadas de chuva</p>
+      <p><b>Clima atualiza sozinho 1x por dia.</b></p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Feito com ❤️ por Jonas Eduardo
+  </div>
+
+  <script>
+    // DADOS DOS COMÉRCIOS - EDITE AQUI E ADICIONE OS PRODUTOS
+    const comercios = [
+      {
+        nome: "Farmácia do Trabalhador",
+        categoria: "Farmácia",
+        endereco: "Rua Dr. Figueiredo, 123",
+        telefone: "2424530000",
+        destaque: true,
+        produtos: ["remédio", "dipirona", "fralda", "perfume", "shampoo"]
+      },
+      {
+        nome: "Pizzaria do Alemão",
+        categoria: "Restaurante",
+        endereco: "Av. Nilo Peçanha, 456",
+        telefone: "2424531111",
+        destaque: false,
+        produtos: ["pizza", "esfiha", "refrigerante", "cerveja"]
+      },
+      {
+        nome: "Mercado Central",
+        categoria: "Mercado",
+        endereco: "Praça XV, 789",
+        telefone: "2424532222",
+        destaque: false,
+        produtos: ["macarrão", "arroz", "feijão", "óleo", "açúcar", "café", "carne"]
+      },
+      {
+        nome: "Borracharia do Zé",
+        categoria: "Borracharia",
+        endereco: "Av. Principal, 100",
+        telefone: "2424533333",
+        destaque: false,
+        produtos: ["pneu", "câmara de ar", "rodízio", "balanceamento", "conserto"]
+      }
+    ];
+
+    // RENDERIZA COMÉRCIOS
+    function renderComercios(lista = comercios) {
+      const div = document.getElementById('lista-comercios');
+      div.innerHTML = '';
+      if (lista.length === 0) {
+        div.innerHTML = '<div class="card"><p>Nenhum resultado encontrado. Tente buscar por outro termo.</p></div>';
+        return;
+      }
+      lista.forEach(c => {
+        const tagsProdutos = c.produtos.length > 0
+         ? `<div class="tags-produtos"><strong>Vende:</strong> ${c.produtos.join(', ')}</div>`
+          : '';
+
+        div.innerHTML += `
+          <div class="card">
+            ${c.destaque? '<span class="badge">⭐ DESTAQUE</span>' : ''}
+            <h3>${c.nome}</h3>
+            <p>${c.categoria} • ${c.endereco}</p>
+            ${tagsProdutos}
+            <div class="btn-group">
+              <button class="btn btn-call" onclick="window.open('tel:+55${c.telefone}')">📞 Ligar</button>
+              <button class="btn btn-zap" onclick="window.open('https://wa.me/55${c.telefone}')">💬 WhatsApp</button>
+              <button class="btn btn-route">+ Roteiro</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // BUSCA POR NOME, CATEGORIA OU PRODUTO
+    function buscar(termo) {
+      const termoLower = termo.toLowerCase();
+      const filtrado = comercios.filter(c =>
+        c.nome.toLowerCase().includes(termoLower) ||
+        c.categoria.toLowerCase().includes(termoLower) ||
+        c.produtos.some(p => p.toLowerCase().includes(termoLower))
+      );
+      renderComercios(filtrado);
+    }
+
+    // TROCA DE ABAS
+    function openTab(nome) {
+      document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(nome).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // CLIMA - BUSCA AUTOMÁTICA
+    fetch('https://wttr.in/Valenca,Brazil?format=j1')
+    .then(r => r.json())
+    .then(data => {
+        document.getElementById('temp').innerText = data.current_condition[0].temp_C + '°C';
+        document.getElementById('desc-clima').innerText = data.current_condition[0].lang_pt[0].value;
+      })
+    .catch(() => {
+        document.getElementById('desc-clima').innerText = 'Não foi possível carregar';
+      });
+
+    // INICIA O APP
+    renderComercios();
+  </script>
+</body>
+</html>
